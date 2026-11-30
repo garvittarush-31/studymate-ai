@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+/* Design tokens: Black & Wine — near-black surfaces, white text, one wine accent */
+@theme {
+  /* Black & Wine theme, "Wine night sky" background */
+  --color-space: #0a0a0b;                    /* page background (near black) */
+  --color-paper: rgba(12, 9, 11, 0.78);      /* sidebar, inputs, small chips (stars show through a little) */
+  --color-sheet: rgba(22, 16, 19, 0.82);     /* cards and panels */
+  --color-rule: rgba(255, 255, 255, 0.06);
+  --color-ink: #e8818d;                      /* wine accent, light shade: text, icons, borders */
+  --color-ink-strong: #8e1b2e;               /* wine accent, deep shade: filled buttons (white text) */
+  --color-ink-dark: #a12236;                 /* hover for filled buttons */
+  --color-ink-soft: rgba(142, 27, 46, 0.24); /* tinted backgrounds */
+  --color-graphite: #f5f5f6;                 /* main text */
+  --color-muted: #a6a6b0;                    /* secondary text */
+  --color-line: #33242a;                     /* borders (warm, matches the wine sky) */
+  --color-hl: #f5b544;                       /* amber: "medium" scores, tips */
+  --color-pen: #f87171;                      /* errors, delete */
+  --color-pen-soft: rgba(248, 113, 113, 0.12);
+  --color-ok: #4ade80;
+  --color-ok-soft: rgba(74, 222, 128, 0.12);
+
+  --font-display: "Cinzel", ui-serif, Georgia, serif;   /* Roman capitals, like a wine label */
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+/* ---------- Base ---------- */
+html {
+  font-family: var(--font-body);
+  color: var(--color-graphite);
+  color-scheme: dark; /* dark native inputs, dropdowns and scrollbars */
+  -webkit-font-smoothing: antialiased;
+  min-height: 100%;
+  /* "Wine night sky" (Rich): 3 sizes of tiny stars, a few bright ones,
+     a wine glow in two corners and a faint milky-way band. Pure CSS, no animation, so it costs nothing. */
+  background:
+    radial-gradient(circle at 23px 31px, rgba(255, 255, 255, 0.55) 0.6px, transparent 1.2px) 0 0 / 97px 89px,
+    radial-gradient(circle at 61px 12px, rgba(255, 255, 255, 0.45) 0.6px, transparent 1.2px) 0 0 / 131px 113px,
+    radial-gradient(circle at 9px 77px, rgba(245, 210, 215, 0.5) 0.7px, transparent 1.3px) 0 0 / 151px 139px,
+    radial-gradient(circle at 110px 40px, rgba(255, 255, 255, 0.4) 0.6px, transparent 1.2px) 0 0 / 173px 157px,
+    radial-gradient(circle at 40px 90px, rgba(255, 255, 255, 0.75) 1.0px, transparent 1.6px) 0 0 / 211px 197px,
+    radial-gradient(circle at 150px 20px, rgba(255, 226, 230, 0.7) 1.0px, transparent 1.6px) 0 0 / 263px 229px,
+    radial-gradient(circle at 90px 160px, rgba(255, 244, 230, 0.65) 1.1px, transparent 1.7px) 0 0 / 307px 283px,
+    radial-gradient(circle at 120px 60px, rgba(255, 255, 255, 0.95) 1.4px, transparent 3.5px) 0 0 / 419px 373px,
+    radial-gradient(circle at 300px 210px, rgba(255, 215, 222, 0.9) 1.5px, transparent 3.8px) 0 0 / 523px 467px,
+    radial-gradient(ellipse 70% 55% at 85% -5%, rgba(142, 27, 46, 0.5), transparent 70%),
+    radial-gradient(ellipse 60% 50% at -5% 105%, rgba(110, 20, 40, 0.28), transparent 70%),
+    linear-gradient(155deg, transparent 30%, rgba(142, 27, 46, 0.1) 48%, rgba(190, 60, 90, 0.06) 52%, transparent 70%),
+    #0a080a;
+  background-attachment: fixed;
+}
+
+/* Twinkle: a few bright stars slowly pulse (components/SpaceBackground.jsx, inside the app) */
+.sky-twinkle {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 120px 60px, rgba(255, 255, 255, 0.95) 1.4px, transparent 3.5px) 0 0 / 419px 373px,
+    radial-gradient(circle at 300px 210px, rgba(255, 215, 222, 0.9) 1.5px, transparent 3.8px) 0 0 / 523px 467px,
+    radial-gradient(circle at 60px 300px, rgba(255, 255, 255, 0.9) 1.6px, transparent 4.0px) 0 0 / 601px 557px,
+    radial-gradient(circle at 200px 120px, rgba(255, 255, 255, 0.9) 1.2px, transparent 3.0px) 0 0 / 359px 331px;
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 1; }
+}
+
+/* Cards are slightly see-through, so a soft blur keeps text easy to read over the stars */
+.panel,
+[class*="bg-sheet"] {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* ---------- Animated space scene (components/SpaceBackground.jsx) ---------- */
+.space-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.starfield {
+  position: absolute;
+  inset: 0;
+}
+
+/* Warp-jump portal (components/Warp.jsx) */
+.warp-portal {
+  background: radial-gradient(circle at center, #3a0c16 0%, #16070b 50%, #050505 100%);
+  box-shadow: 0 0 40px 6px rgba(142, 27, 46, 0.45);
+  will-change: left, top, width, height;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em; /* Cinzel capitals read better slightly spaced out */
+  line-height: 1.2;
+}
+
+:focus-visible {
+  outline: 2px solid #e8818d;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+
+/* Highlighted summary block: solid card with a thin wine bar on the left */
+.ruled {
+  background-color: var(--color-sheet);
+  box-shadow: inset 3px 0 0 var(--color-ink-strong);
+  padding-left: 24px;
+  line-height: 1.7;
+}
+
+/* Highlighted phrase inside text */
+.hl {
+  color: var(--color-graphite);
+  background-color: rgba(142, 27, 46, 0.45);
+  border-radius: 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0.05em 0.3em;
+}
+
+@layer components {
+  .btn-primary,
+  .btn-ghost,
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-[15px] font-bold transition disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  /* Flat wine button: no gradient, no glow */
+  .btn-primary {
+    @apply bg-ink-strong text-white;
+  }
+  .btn-primary:hover:not(:disabled) {
+    @apply bg-ink-dark;
+  }
+  .btn-ghost {
+    @apply border border-line bg-transparent text-graphite hover:border-muted hover:bg-white/5;
+  }
+  .btn-danger {
+    @apply border border-line bg-transparent text-pen hover:border-pen hover:bg-pen-soft;
+  }
+  .input {
+    @apply w-full rounded-lg border border-line bg-paper px-3.5 py-2.5 text-[15px] text-graphite placeholder:text-muted/70 focus:border-ink focus:outline-none focus:ring-3 focus:ring-ink-strong/40;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-bold text-graphite;
+  }
+  .panel {
+    @apply rounded-xl border border-line bg-sheet;
+  }
+}
+
+/* Dropdown options need a solid background */
+option {
+  background: #1a1316;
+  color: #f5f5f6;
+}
+
+/* Flashcard flip */
+.flip { perspective: 1200px; }
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.flip.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+  background-color: #8e1b2e;
+}
+
+@keyframes pulse-dot { 0%, 100% { opacity: 0.25 } 50% { opacity: 1 } }
+.dot-pulse span { animation: pulse-dot 1.2s infinite; }
+.dot-pulse span:nth-child(2) { animation-delay: 0.2s; }
+.dot-pulse span:nth-child(3) { animation-delay: 0.4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

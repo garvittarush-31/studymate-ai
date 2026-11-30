@@ -1,0 +1,25 @@
+# Render Blueprint: one free web service runs the API and serves the React website.
+# Render -> New -> Blueprint -> pick this repo. It will ask for the values marked sync: false.
+services:
+  - type: web
+    name: studymate-ai
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGO_URI          # MongoDB Atlas connection string (from server/.env)
+        sync: false
+      - key: GEMINI_API_KEY     # Google AI Studio key (from server/.env)
+        sync: false
+      - key: GEMINI_MODEL       # same model name as in server/.env
+        sync: false
+      - key: JWT_SECRET         # Render makes a strong random secret automatically
+        generateValue: true
+      - key: AI_REQUESTS_PER_HOUR
+        value: "40"

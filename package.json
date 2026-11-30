@@ -1,0 +1,13 @@
+{
+  "name": "studymate-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "StudyMate AI: AI study assistant (React + Express + MongoDB + Gemini). One server serves the website and the API.",
+  "scripts": {
+    "build": "npm install --prefix server --omit=dev && npm install --prefix client --include=dev && npm run build --prefix client",
+    "start": "node server/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
